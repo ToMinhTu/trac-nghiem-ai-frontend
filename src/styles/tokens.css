@@ -1,0 +1,77 @@
+/* Màu và cỡ chữ. Mọi màu của trang tính từ một biến --c, đổi màu chủ đạo chỉ là đổi --c. */
+[data-theme='muc-xanh'], [data-swatch='muc-xanh'] { --c: #2a3aa8; }
+[data-theme='bien-dem'], [data-swatch='bien-dem'] { --c: #1f2f6e; }
+[data-theme='rung-thong'], [data-swatch='rung-thong'] { --c: #1c5234; }
+[data-theme='ho-thu'], [data-swatch='ho-thu'] { --c: #1b5263; }
+[data-theme='ruou-vang'], [data-swatch='ruou-vang'] { --c: #6b1524; }
+[data-theme='man-chin'], [data-swatch='man-chin'] { --c: #42184f; }
+[data-theme='ca-phe'], [data-swatch='ca-phe'] { --c: #4d2f1e; }
+[data-theme='than-chi'], [data-swatch='than-chi'] { --c: #262b33; }
+
+:root {
+  color-scheme: light dark;
+  --line-width: 1px;
+  --line-mix: 16%;
+  --font-size: 16px;
+
+  --bg: light-dark(#fff, color-mix(in oklab, var(--c) 15%, #161b24));
+  --page: light-dark(color-mix(in oklab, var(--c) 5%, #fbfcfd), color-mix(in oklab, var(--c) 11%, #0f131a));
+  --panel: light-dark(color-mix(in oklab, var(--c) 9%, #fff), color-mix(in oklab, var(--c) 20%, #1e2430));
+  --ink: light-dark(color-mix(in oklab, var(--c) 14%, #12161d), #eaeef4);
+  --muted: light-dark(#536072, #a6b1c1);
+  --line: light-dark(color-mix(in oklab, #23304a var(--line-mix), #fff), color-mix(in oklab, #cdd8ec var(--line-mix), #141a24));
+  --field: light-dark(#738092, #76839a);
+  --accent: light-dark(var(--c), color-mix(in oklab, var(--c) 38%, #fff));
+  --on-accent: light-dark(#fff, color-mix(in oklab, var(--c) 45%, #000));
+  --soft: light-dark(color-mix(in oklab, var(--c) 13%, #fff), color-mix(in oklab, var(--c) 45%, #1a202b));
+  /* Nút chọn đang bật, trên nền panel */
+  --chosen: light-dark(var(--c), color-mix(in oklab, var(--c) 45%, #46536b));
+  --on-dark: #fff;
+
+  /* Không đổi theo màu chủ đạo */
+  --good: light-dark(#0b6b5d, #5cc9b5);
+  --good-bg: light-dark(#dff2ec, #143a33);
+  --bad: light-dark(#b3261e, #ff9c92);
+  --bad-bg: light-dark(#fdecea, #40201d);
+  --warn: light-dark(#fff1c9, #403410);
+  --track: light-dark(#dfe3ee, #3a4456);
+  /* Viền khi dùng bàn phím, phải nổi trên nền trang */
+  --focus: light-dark(#b06a00, #e79a00);
+  --mid: #e79a00;
+  --gold: #ffc94d;
+  --tip: #161a22;
+  --star: light-dark(#b87400, #ffc94d);
+  --paper: #fff;
+  --paper-ink: #111;
+
+  /* Màu trong hình vẽ và trang trí */
+  --art-line: #9aa6c6;
+  --art-paper: #e9edf8;
+  --art-good: #0b7a6a;
+  --art-ink: #161a24;
+  --hat: #d8322b;
+  --hat-line: #d5dbe6;
+  --branch: #5b3a22;
+  --petal: #ffd04d;
+  --pistil: #c4561b;
+}
+
+:root[data-mode='light'] { color-scheme: light; }
+:root[data-mode='dark'] { color-scheme: dark; }
+:root[data-border='light'] { --line-mix: 9%; }
+:root[data-border='bold'] { --line-mix: 45%; --line-width: 2px; }
+:root[data-size='small'] { --font-size: 15px; }
+:root[data-size='large'] { --font-size: 18px; }
+:root[data-text='clear'] { --ink: light-dark(#000, #fff); --muted: light-dark(#2f3947, #d5dce7); }
+:root[data-text='clear'] body { font-weight: 500; }
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { font-size: var(--font-size); scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.55 'Be Vietnam Pro', Inter, system-ui, sans-serif;
+  overflow-x: clip;
+}
