@@ -17,7 +17,8 @@ export function CourseTermPicker({ value, onChange, place, subjectName, error, v
   if (!majors.data) return <Loading />;
 
   const placeOf = (level) => ({ level, majorId: majors.data.find((m) => m.level === level).id });
-  const current = chosen ?? placeOf('university');
+  // Thiếu ngành thì chọn ngành đầu tiên của bậc, không gửi majorId trống lên máy chủ
+  const current = chosen?.majorId ? chosen : placeOf(chosen?.level ?? 'university');
   return (
     <fieldset>
       <legend>Dành cho</legend>

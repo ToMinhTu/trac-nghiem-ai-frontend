@@ -48,7 +48,8 @@ const placeOf = ({ level, majorId }) => ({ level, majorId });
 // Các ô của biểu mẫu theo một yêu cầu đã gửi, hoặc theo môn gợi ý
 function toForm(config, course, user) {
   return {
-    place: course ? placeOf(course) : user.level && placeOf(user),
+    // Chỉ lấy bậc và ngành của người dùng khi đủ cả hai, tránh majorId bị thiếu
+    place: course ? placeOf(course) : user.level && user.majorId ? placeOf(user) : null,
     courseTermId: course?.id ?? null,
     count: config?.count ?? 10,
     difficulty: config?.difficulty ?? 'mix',
