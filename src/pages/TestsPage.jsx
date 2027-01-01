@@ -44,7 +44,7 @@ function Test({ test }) {
   return (
     <li>
       <div className="grow"><strong>{title}</strong><small>{className}. {assignmentText(test)}</small></div>
-      {bestScore !== null && <span>{formatNumber(bestScore)} điểm</span>}
+      {bestScore != null && <span>{formatNumber(bestScore)} điểm</span>}
       {status === 'closed' && !submittedCount && <span className="tag tag-rejected">Vắng</span>}
       <StatusTag status={status} />
       <Link className={doingAttemptId ? 'button' : 'button secondary'} to={`/tests/${id}`} aria-label={`${action} ${title}`}>{action}</Link>

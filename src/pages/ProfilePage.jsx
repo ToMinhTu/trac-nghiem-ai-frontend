@@ -140,7 +140,7 @@ export function ProfilePage({ user, onUpdate }) {
                 {profile.studentCode && <span>MSSV {profile.studentCode}</span>}
                 <span>{profile.email}</span>
                 <span>Tham gia từ {formatDate(profile.createdAt)}</span>
-                {hasResults && <span>{profile.classes.length ? `Lớp: ${profile.classes.map((c) => c.name).join(', ')}` : 'Chưa vào lớp nào'}</span>}
+                {hasResults && <span>{profile.classes?.length ? `Lớp: ${profile.classes.map((c) => c.name).join(', ')}` : 'Chưa vào lớp nào'}</span>}
               </>
             )}
           </p>
