@@ -89,6 +89,11 @@ export function SetForm({ saved, draft, subjects, classes, onRestored }) {
         </div>
         <FieldError text={fields.kind} />
       </fieldset>
+      {fields.practiceCode && (
+        <p className="notice">
+          Chưa có mã ôn tập nên chưa công khai được đề. <Link to="/sets">Đặt mã ôn tập</Link> ở trang Bộ đề, rồi lưu lại.
+        </p>
+      )}
       {saved?.kind === 'practice' && set.kind === 'test' && (
         <p className="notice">Đề này đã từng công khai nên sinh viên có thể biết đáp án. Bạn nên thay câu trước khi dùng để kiểm tra.</p>
       )}
