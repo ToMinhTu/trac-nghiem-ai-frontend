@@ -29,8 +29,8 @@ export function GeneratePage() {
       setResult(await draft());
       setStatus('review');
     } catch (err) {
-      // Lỗi 4xx có lý do cụ thể, còn lại là AI hoặc mạng bị lỗi
-      setError(err.status < 500 ? err.message : '');
+      // Backend đã ghi rõ lý do (hết lượt, AI quá tải, không gọi được AI), nên hiện nguyên văn
+      setError(err.message || '');
       setStatus('failed');
     }
     quota.reload();
@@ -40,6 +40,7 @@ export function GeneratePage() {
     return (
       <DraftReview
         result={result}
+        subjectId={current.subjectId}
         subjects={subjects.data}
         redo={async (exclude) => (await draft({ count: 1, exclude })).questions[0]}
         onBack={() => { setStatus('form'); quota.reload(); }}

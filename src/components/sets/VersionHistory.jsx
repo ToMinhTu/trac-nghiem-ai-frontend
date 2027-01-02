@@ -1,13 +1,20 @@
 import { Link, useOutletContext } from 'react-router';
 import { api } from '../../api.js';
+import { useApi } from '../../lib/useApi.js';
 import { formatDateTime } from '../../lib/format.js';
 import { useConfirm } from '../../lib/useConfirm.jsx';
-import { EmptyState } from '../Feedback.jsx';
+import { EmptyState, FieldError } from '../Feedback.jsx';
 
 export function VersionHistory({ saved, onRestored }) {
+  if (!saved) return <EmptyState text="Lịch sử có sau khi bạn lưu bộ đề." />;
+  return <VersionList saved={saved} onRestored={onRestored} />;
+}
+
+// Danh sách lấy từ GET /sets/:id/versions, mỗi dòng có versionNumber như spec.
+function VersionList({ saved, onRestored }) {
   const { showToast } = useOutletContext();
   const [dialog, ask] = useConfirm();
-  if (!saved) return <EmptyState text="Lịch sử có sau khi bạn lưu bộ đề." />;
+  const versions = useApi(`/sets/${saved.id}/versions`);
 
   const restore = (number) =>
     ask({
@@ -17,22 +24,26 @@ export function VersionHistory({ saved, onRestored }) {
       async onConfirm() {
         await api(`/sets/${saved.id}/restore`, { method: 'POST', body: { number } });
         showToast('Đã khôi phục thành phiên bản mới');
+        versions.reload();
         onRestored();
       },
     });
 
+  if (versions.error) return <FieldError text={versions.error.message} />;
+  if (!versions.data) return <p className="muted">Đang tải lịch sử...</p>;
+
   return (
     <>
       <ul className="list">
-        {[...saved.versions].reverse().map(({ number, note, createdAt, questionCount }) => (
-          <li key={number}>
+        {versions.data.map(({ versionNumber, note, createdAt, questionCount }) => (
+          <li key={versionNumber}>
             <div className="grow">
-              <strong>Phiên bản {number}</strong> {number === saved.versionNumber && <span className="tag tag-open">Hiện tại</span>}
+              <strong>Phiên bản {versionNumber}</strong> {versionNumber === saved.versionNumber && <span className="tag tag-open">Hiện tại</span>}
               <small>{formatDateTime(createdAt)}, {questionCount} câu. {note}</small>
             </div>
-            <Link className="button secondary" to={`/sets/${saved.id}/print?version=${number}`} aria-label={`Xem phiên bản ${number}`}>Xem</Link>
-            {number !== saved.versionNumber && (
-              <button type="button" className="secondary" onClick={() => restore(number)} aria-label={`Khôi phục phiên bản ${number}`}>Khôi phục</button>
+            <Link className="button secondary" to={`/sets/${saved.id}/print?version=${versionNumber}`} aria-label={`Xem phiên bản ${versionNumber}`}>Xem</Link>
+            {versionNumber !== saved.versionNumber && (
+              <button type="button" className="secondary" onClick={() => restore(versionNumber)} aria-label={`Khôi phục phiên bản ${versionNumber}`}>Khôi phục</button>
             )}
           </li>
         ))}

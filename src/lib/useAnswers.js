@@ -9,7 +9,7 @@ const RETRY_MS = 5000;
 export function useAnswers(attempt, { isStopped, onSaved, onClosed }) {
   const { id } = attempt;
   const [answers, setAnswers] = useState(() =>
-    Object.fromEntries(attempt.questions.map((q) => [q.id, { selected: q.selected, isFlagged: q.isFlagged }]))
+    Object.fromEntries(attempt.questions.map((q) => [q.versionQuestionId, { selected: q.selected, isFlagged: q.isFlagged }]))
   );
   const [state, setState] = useState(navigator.onLine ? 'saved' : 'offline');
   const [savedAt, setSavedAt] = useState(null);

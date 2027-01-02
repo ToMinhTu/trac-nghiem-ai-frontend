@@ -102,7 +102,7 @@ function Workspace({ user, saved, isOut, onSettled }) {
           firstRequest={firstRequest}
           greeting={`Chào ${user.fullName}. Bạn chọn môn ở trên rồi bấm Tạo đề, hoặc nhắn yêu cầu cho mình ở đây.`}
           messages={session?.messages ?? []}
-          hasQuestions={Boolean(session?.questions.length)}
+          hasQuestions={Boolean(session?.questions?.length)}
           isRunning={isRunning}
           onSend={(content) => quiz.send({ content, courseTermId: form.courseTermId })}
         />

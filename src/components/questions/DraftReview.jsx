@@ -9,16 +9,18 @@ import { EmptyState, FieldError } from '../Feedback.jsx';
 import { PageHeader } from '../PageHeader.jsx';
 import { DraftCard } from './DraftCard.jsx';
 
-const toDraft = ({ sourceQuote, quoteFound, ...question }) => ({
-  key: newId(), question, sourceQuote, quoteFound, isApproved: false, isEditing: false,
+// Backend trả sourceFound và topic (tên chủ đề). Form sửa cần subjectId và topicName.
+const toDraft = (subjectId, { sourceQuote, sourceFound, topic, ...question }) => ({
+  key: newId(), question: { ...question, subjectId, topicName: topic ?? '' }, sourceQuote, quoteFound: sourceFound,
+  isApproved: false, isEditing: false,
 });
 
 // result: kết quả của /ai/generate-questions. redo(exclude) soạn một câu khác, tránh các câu trong exclude.
-export function DraftReview({ result, subjects, redo, onBack }) {
+export function DraftReview({ result, subjectId, subjects, redo, onBack }) {
   const navigate = useNavigate();
   const { showToast } = useOutletContext();
   const [dialog, ask] = useConfirm();
-  const [drafts, setDrafts] = useState(() => result.questions.map(toDraft));
+  const [drafts, setDrafts] = useState(() => result.questions.map((q) => toDraft(subjectId, q)));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const isSaved = useRef(false);
@@ -41,7 +43,7 @@ export function DraftReview({ result, subjects, redo, onBack }) {
   async function redoDraft({ key }) {
     update(key, { isBusy: true, error: '' });
     try {
-      const draft = toDraft(await redo(seen.current));
+      const draft = toDraft(subjectId, await redo(seen.current));
       seen.current.push(draft.question.content);
       update(key, { ...draft, key, isBusy: false, fields: {} });
       showToast(`Đã sinh lại câu ${drafts.findIndex((d) => d.key === key) + 1}`);
@@ -58,7 +60,7 @@ export function DraftReview({ result, subjects, redo, onBack }) {
   }
 
   async function send(allowDuplicates) {
-    await api('/questions', { method: 'POST', body: { questions: approved.map((d) => ({ ...d.question, source: 'ai' })), allowDuplicates } });
+    await api('/questions', { method: 'POST', body: { questions: approved.map((d) => d.question), source: 'ai', allowDuplicates } });
     isSaved.current = true;
     showToast(`Đã lưu ${approved.length} câu vào ngân hàng`);
     navigate('/questions');

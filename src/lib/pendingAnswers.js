@@ -42,6 +42,11 @@ function dropPending(attemptId, sent) {
 export async function sendPending(attemptId, onSent) {
   for (let [answer] = getPending(attemptId); answer; [answer] = getPending(attemptId)) {
     const { questionId, selected, isFlagged } = answer;
+    // Đáp án không có mã câu (lưu từ bản cũ) không bao giờ gửi được, bỏ đi để không chặn các câu sau
+    if (!questionId) {
+      dropPending(attemptId, answer);
+      continue;
+    }
     const body = { versionQuestionId: questionId, selected, isFlagged };
     const { remainingSeconds } = await api(`/attempts/${attemptId}/answers`, { method: 'PUT', body });
     dropPending(attemptId, answer);

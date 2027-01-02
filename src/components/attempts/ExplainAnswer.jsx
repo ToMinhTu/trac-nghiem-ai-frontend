@@ -13,7 +13,7 @@ export function ExplainAnswer({ attemptId, question, disabled }) {
     setError('');
     setLoading(true);
     try {
-      setExplanation(await api(`/attempts/${attemptId}/questions/${question.id}/explain`, { method: 'POST' }));
+      setExplanation(await api(`/attempts/${attemptId}/questions/${question.versionQuestionId}/explain`, { method: 'POST' }));
     } catch (err) {
       setError(err.message);
     }

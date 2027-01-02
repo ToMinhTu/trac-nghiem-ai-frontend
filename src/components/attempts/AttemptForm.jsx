@@ -56,8 +56,8 @@ export function AttemptForm({ attempt, onFinished }) {
   // Số câu đang xem nằm trên đường dẫn để tải lại trang vẫn ở câu đó
   const index = Math.min(Math.max(Number.parseInt(params.get('q'), 10) || 1, 1), questions.length) - 1;
   const question = questions[index];
-  const { selected, isFlagged } = answers[question.id];
-  const isDone = (q) => answers[q.id].selected.length > 0;
+  const { selected, isFlagged } = answers[question.versionQuestionId];
+  const isDone = (q) => answers[q.versionQuestionId].selected.length > 0;
   const doneCount = questions.filter(isDone).length;
 
   // Đổi câu thì đưa con trỏ về câu mới, không làm vậy khi vừa mở trang
@@ -104,25 +104,25 @@ export function AttemptForm({ attempt, onFinished }) {
       <div className="side exam">
         <section>
           <QuestionChoices
-            key={question.id}
+            key={question.versionQuestionId}
             headingRef={questionRef}
             number={index + 1}
             question={question}
             selected={selected}
             disabled={isTimeUp}
-            onChange={(next) => change(question.id, { selected: next })}
+            onChange={(next) => change(question.versionQuestionId, { selected: next })}
           />
           <div className="actions">
             <button type="button" className="secondary" disabled={index === 0} onClick={() => open(index - 1)}>Câu trước</button>
             <button type="button" className="secondary" disabled={index === questions.length - 1} onClick={() => open(index + 1)}>Câu sau</button>
-            <button type="button" className="secondary" disabled={isTimeUp} aria-pressed={isFlagged} onClick={() => change(question.id, { isFlagged: !isFlagged })}>
+            <button type="button" className="secondary" disabled={isTimeUp} aria-pressed={isFlagged} onClick={() => change(question.versionQuestionId, { isFlagged: !isFlagged })}>
               {isFlagged ? 'Bỏ đánh dấu' : 'Đánh dấu xem lại'}
             </button>
           </div>
         </section>
         <aside className="panel">
           <AnswerSheet
-            items={questions.map((q) => ({ id: q.id, isDone: isDone(q), isFlagged: answers[q.id].isFlagged, isWaiting: waitingIds.includes(q.id) }))}
+            items={questions.map((q) => ({ id: q.versionQuestionId, isDone: isDone(q), isFlagged: answers[q.versionQuestionId].isFlagged, isWaiting: waitingIds.includes(q.versionQuestionId) }))}
             current={index}
             isOpen={sheetOpen}
             onToggle={() => setSheetOpen(!sheetOpen)}

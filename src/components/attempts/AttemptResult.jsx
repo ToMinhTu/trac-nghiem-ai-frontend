@@ -62,7 +62,7 @@ export function AttemptResult({ attempt, refused }) {
       )}
       {answersVisible && <AiLock lock={lock} />}
       {answersVisible && questions.map((q, i) => (
-        <AttemptReview key={q.id} number={i + 1} question={q} chosenText="Bạn chọn">
+        <AttemptReview key={q.versionQuestionId} number={i + 1} question={q} chosenText="Bạn chọn">
           {!q.isCorrect && <ExplainAnswer attemptId={id} question={q} disabled={Boolean(lock)} />}
         </AttemptReview>
       ))}
